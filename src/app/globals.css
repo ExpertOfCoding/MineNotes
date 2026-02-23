@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@font-face {
+  font-family: "Minecraftia";
+  src: url("/fonts/Minecraftia-Regular.ttf") format("truetype");
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #1a1a1a;
+  color: #3f3f3f;
+  font-family: "Minecraft", monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Custom Selection Overlay */
+::selection {
+  background: rgba(0, 0, 255, 0.3); /* Minecraft selection blue */
+  color: inherit;
+}
+
+/* Custom Image Buttons */
+.btn-arrow-back {
+  background-image: url('/assets/arrow_back.png');
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+.btn-arrow-back:active {
+  background-image: url('/assets/arrow_back_pressed.png');
+}
+
+.btn-arrow-forward {
+  background-image: url('/assets/arrow_forward.png');
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+.btn-arrow-forward:active {
+  background-image: url('/assets/arrow_forward_pressed.png');
 }

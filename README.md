@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MineBook
 
-## Getting Started
+A **Next.js** application that simulates a **Minecraft‑style book** with:
 
-First, run the development server:
+- 3‑D opening animation (front cover) with smooth easing.
+- Mirrored back‑cover animation (opening/closing) using `scaleX(-1)`.
+- Dual‑page spread layout with page‑by‑page navigation.
+- Text entry limited to 14 lines per page, preserving Minecraft‑style font.
+- "Sign" button that finalises the book and toggles signed state.
+- Fixed scrolling issues and responsive design for small, medium and large book sizes.
+
+## How to run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # starts the dev server at http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/components/MinecraftBook.tsx` – core component handling state, animation and rendering.
+- `src/app/globals.css` – global styles (font, body layout, scrolling fix).
+- `public/assets/` – book assets (`book_cover.png`, `book_back.png`, `book.png`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- **3‑D animation**: Uses CSS `transform` with perspective `2500px` and a duration of `800ms` for a natural feel.
+- **Back‑cover mirroring**: The back cover is mirrored horizontally as requested.
+- **Signing workflow**: Shows "İmzala (Bitir)" at the end of the book and an "İmzayı Kaldır" button after signing.
+- **Responsive sizes**: `/sizes` page previews small, medium and large books.
 
-To learn more about Next.js, take a look at the following resources:
+## License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT – feel free to use and modify.
